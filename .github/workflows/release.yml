@@ -1,0 +1,192 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUST_TOOLCHAIN: "1.95.0"
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    name: Windows installer and portable zip
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - name: Verify tag matches Cargo.toml version
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $match = Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+          if ($null -eq $match -or $match.Matches[0].Groups[1].Value -ne $version) {
+            throw "tag v$version does not match the workspace package version in Cargo.toml"
+          }
+      - name: Test
+        run: cargo test --workspace --locked
+      - name: Build release binaries
+        run: cargo build --release --workspace --bins --locked
+      - name: Verify required runtime DLLs
+        shell: pwsh
+        run: |
+          $dlls = @(Get-ChildItem target/release -Filter *.dll)
+          if ($dlls.Count -eq 0) { throw "no runtime DLLs found in target/release" }
+          $exes = @("transcribe-desktop.exe", "transcribe-srt.exe", "transcribe-srt-quantizer.exe")
+          foreach ($exe in $exes) {
+            if (-not (Test-Path -LiteralPath (Join-Path "target/release" $exe))) { throw "missing $exe" }
+          }
+      - name: Build portable zip
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $files = @(
+            "target/release/transcribe-desktop.exe",
+            "target/release/transcribe-srt.exe",
+            "target/release/transcribe-srt-quantizer.exe"
+          )
+          $files += (Get-ChildItem target/release -Filter *.dll | ForEach-Object { $_.FullName })
+          $files += @(
+            "README.md", "CHANGELOG.md", "LICENSE",
+            "THIRD_PARTY_NOTICES.md", "crates/asr-core/resources/SILERO_LICENSE_MIT"
+          )
+          Compress-Archive -Path $files -DestinationPath "transcribe-srt-$version-windows-x86_64-portable.zip" -Force
+      - name: Build NSIS installer
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          choco install nsis --no-progress -y
+          $root = (Get-Location).Path
+          & "C:\Program Files (x86)\NSIS\makensis.exe" `
+            "/DVERSION=$version" `
+            "/DSOURCE_DIR=$root\target\release" `
+            "/DREPO_ROOT=$root" `
+            "/DOUT_FILE=$root\transcribe-srt-$version-setup.exe" `
+            "packaging/windows/transcribe-srt.nsi"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          path: |
+            transcribe-srt-*-windows-x86_64-portable.zip
+            transcribe-srt-*-setup.exe
+
+  linux:
+    name: Linux desktop + CLI archive
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config libasound2-dev libxkbcommon-dev libxkbcommon-x11-dev \
+            libx11-dev libxcursor-dev libxi-dev libxrandr-dev libwayland-dev \
+            libgl1-mesa-dev libegl1-mesa-dev
+      - name: Install Rust
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+      - name: Verify tag matches Cargo.toml version
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $match = Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
+          if ($null -eq $match -or $match.Matches[0].Groups[1].Value -ne $version) {
+            throw "tag v$version does not match the workspace package version in Cargo.toml"
+          }
+      - name: Test
+        run: cargo test --workspace --locked
+      - name: Build release binaries
+        run: cargo build --release --workspace --bins --locked
+      - name: Package Linux archive
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          name="transcribe-srt-${version}-linux-x86_64"
+          root="dist/${name}"
+          mkdir -p "$root/lib" "$root/share/applications" \
+            "$root/share/icons/hicolor/256x256/apps"
+          cp target/release/transcribe-desktop "$root/lib/transcribe-desktop-bin"
+          cp target/release/transcribe-srt "$root/lib/transcribe-srt-bin"
+          cp target/release/transcribe-srt-quantizer "$root/lib/transcribe-srt-quantizer-bin"
+          shopt -s nullglob
+          ort_libs=(target/release/libonnxruntime*.so*)
+          if [ "${#ort_libs[@]}" -eq 0 ]; then
+            echo "error: no libonnxruntime*.so* found in target/release" >&2
+            exit 1
+          fi
+          cp "${ort_libs[@]}" "$root/lib/"
+          cp packaging/linux/transcribe-desktop packaging/linux/transcribe-srt \
+            packaging/linux/transcribe-srt-quantizer "$root/"
+          chmod +x "$root/transcribe-desktop" "$root/transcribe-srt" \
+            "$root/transcribe-srt-quantizer" "$root"/lib/*-bin
+          cp packaging/linux/transcribe-srt.desktop "$root/share/applications/"
+          cp assets/icon.png "$root/share/icons/hicolor/256x256/apps/transcribe-srt.png"
+          cp README.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md \
+            crates/asr-core/resources/SILERO_LICENSE_MIT "$root/"
+          tar -C dist -czf "${name}.tar.gz" "${name}"
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-release
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          path: transcribe-srt-*-linux-x86_64.tar.gz
+
+  release:
+    name: Publish draft GitHub release
+    needs: [windows, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: dist
+      - name: Download Linux artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-release
+          path: dist
+      - name: Generate SHA256SUMS
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum transcribe-srt-* > SHA256SUMS
+          cat SHA256SUMS
+      - name: Create draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            dist/transcribe-srt-*-windows-x86_64-portable.zip
+            dist/transcribe-srt-*-setup.exe
+            dist/transcribe-srt-*-linux-x86_64.tar.gz
+            dist/SHA256SUMS

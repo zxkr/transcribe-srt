@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=transcribe-srt
+Comment=Local speech dictation and on-screen subtitles
+Exec=transcribe-desktop
+Icon=transcribe-srt
+Terminal=false
+Categories=Utility;Accessibility;

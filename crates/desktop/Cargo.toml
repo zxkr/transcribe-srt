@@ -1,0 +1,49 @@
+[package]
+name = "transcribe-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Live local voice dictation and on-screen subtitles"
+license = "MIT"
+readme = "../../README.md"
+repository = "https://github.com/zxkr/transcribe-srt"
+homepage = "https://github.com/zxkr/transcribe-srt"
+publish = false
+
+[[bin]]
+name = "transcribe-desktop"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+asr-core = { path = "../asr-core" }
+cpal = "0.18"
+crossbeam-channel = "0.5"
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "x11", "wayland"] }
+enigo = "0.6"
+global-hotkey = "0.11"
+image = { version = "0.25", default-features = false, features = ["png"] }
+ringbuf = "0.6"
+rubato = "5.1.0"
+serde = { version = "1.0", features = ["derive"] }
+toml = "1.2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-segmentation = "1.14"
+zeroize = "1.9"
+
+[target.'cfg(windows)'.dependencies]
+tray-icon = "0.29"
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+tempfile = "3.23"
+
+[lints.rust]
+unsafe_code = "deny"

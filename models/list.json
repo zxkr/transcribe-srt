@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "gigaam-v4-rnnt-streaming-int8",
+      "kind": "streaming",
+      "name": "GigaAM-v4 · RNN-T streaming (INT8)",
+      "description": "Russian and English streaming dictation with an RNN-T head and punctuation/capitalization.",
+      "rnnt": true,
+      "head": "e2e",
+      "multilingual": false,
+      "precision": "int8",
+      "contexts_ms": [
+        160,
+        320,
+        640
+      ],
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "total_bytes": 252844170,
+      "repo": "transcribe-srt/gigaam-v4-rnnt-streaming-int8",
+      "revision": "a06ca6990a31b96e3109674269aa3896897c276f",
+      "license": "MIT",
+      "upstream": "https://huggingface.co/ai-sage/GigaAM-v4",
+      "files": [
+        {
+          "name": "v4_rnnt_dynamic.streaming.json",
+          "size": 6220,
+          "sha256": "0a2d0e9de4df804c70204003152233a9c73ecac9b3dea4d9e0c4417085eb7e14"
+        },
+        {
+          "name": "v4_rnnt_dynamic.yaml",
+          "size": 15196,
+          "sha256": "5cd3daf8eb2746662e20dbd8e7d3fa94eb77c1d9b5beca54dbc3834bc1c04df6"
+        },
+        {
+          "name": "v4_rnnt_dynamic_e2e_decoder.onnx",
+          "size": 4595585,
+          "sha256": "26a345c9990022dd858a9b4e22d3897f4577bf8b09c887a277fd0b41d06fe081"
+        },
+        {
+          "name": "v4_rnnt_dynamic_e2e_joint.onnx",
+          "size": 2712460,
+          "sha256": "db825c47c0e18b88a94d3e89996c51df4f112b1bc5bba0a1d08a98c84e1bda88"
+        },
+        {
+          "name": "v4_rnnt_dynamic_e2e_tokenizer.model",
+          "size": 14686,
+          "sha256": "f547bcb38e071694ef1ddb25d9d40c86b4ab88cd0b16ab9fd52f27dd52c48e39"
+        },
+        {
+          "name": "v4_rnnt_dynamic_e2e_vocabulary.txt",
+          "size": 5961,
+          "sha256": "73b3f2e0d0eca5d15cf153d5611108ac8f3552926c2c58df16679ec6829a2c3d"
+        },
+        {
+          "name": "v4_rnnt_dynamic_stream_frontend.onnx",
+          "size": 3153085,
+          "sha256": "d3b429ad4d14b136bd051fdd80622d1b4de55cf3927e834000aa9cc224ca77cd"
+        },
+        {
+          "name": "v4_rnnt_dynamic_stream_step.int8.onnx",
+          "size": 1687665,
+          "sha256": "28a9808c3f7e9dbc943b0e311a90b3b34c1aa48f295d8657f6f7777bdf1a375b"
+        },
+        {
+          "name": "v4_rnnt_dynamic_stream_step.int8.onnx.data",
+          "size": 240653312,
+          "sha256": "96a3ab1925fdd7f62348a07845c0f9c18cf18c063276e19fef79b78c5741966b"
+        }
+      ]
+    },
+    {
+      "id": "gigaam-multilingual-v2-rnnt-streaming-int8",
+      "kind": "streaming",
+      "name": "GigaAM-Multilingual-v2 · RNN-T streaming (INT8)",
+      "description": "21-language streaming dictation with automatic or explicit language conditioning.",
+      "rnnt": true,
+      "head": "e2e",
+      "multilingual": true,
+      "precision": "int8",
+      "contexts_ms": [
+        160,
+        320,
+        640
+      ],
+      "languages": [
+        "ru",
+        "en",
+        "kk",
+        "ky",
+        "uz",
+        "be",
+        "fr",
+        "es",
+        "ba",
+        "ka",
+        "hy",
+        "ro",
+        "tk",
+        "az",
+        "tg",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "pt",
+        "tt"
+      ],
+      "total_bytes": 807192165,
+      "repo": "transcribe-srt/gigaam-multilingual-v2-rnnt-streaming-int8",
+      "revision": "79806143c4601a07a6391eb10c7a72c12b195feb",
+      "license": "MIT",
+      "upstream": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2",
+      "files": [
+        {
+          "name": "multilingual_v2_rnnt_dynamic.streaming.json",
+          "size": 10876,
+          "sha256": "c2def4e8d10129df3dfcadec4ec60018eaac55bf29a094c10ee4b3f3e57fea77"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic.yaml",
+          "size": 47903,
+          "sha256": "84dfd03cf54317b1f24028b7f6e6698dfa9646da5bb63dc6cc1a4511ebd156b2"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic_e2e_decoder.onnx",
+          "size": 8438147,
+          "sha256": "9a3b55a65182ce3086b759433117d98168adf2034f1af55002892dfce1f18c1a"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic_e2e_joint.onnx",
+          "size": 6894710,
+          "sha256": "b63b9cf9e079721bf56cf1b4cf1924bc6cbc42bda5d7324c8fb3e00c493eff4e"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic_e2e_tokenizer.model",
+          "size": 54214,
+          "sha256": "3b049685e51a893350452f31613b47f4bd7640857f53facdf32266de82df3c0a"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic_e2e_vocabulary.txt",
+          "size": 21370,
+          "sha256": "dd87314ceb43216f9f81eb5bf9634bee4c81245ef8c2c20ed33b979902da4c62"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic_stream_frontend.onnx",
+          "size": 8608801,
+          "sha256": "e00d312e878399d0ce58f7cc65f5c123ee6d7b15ddf6f2a0886597ee14fb3f15"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic_stream_step.int8.onnx",
+          "size": 3837808,
+          "sha256": "d372585f71a090082ad7fadf9e46d63d107828b75ae7d6798512c12e2ddb373e"
+        },
+        {
+          "name": "multilingual_v2_rnnt_dynamic_stream_step.int8.onnx.data",
+          "size": 779278336,
+          "sha256": "9631d08ae830f2963d799507a412d7e95fde627ccfde9a1f6e321a0afa17569f"
+        }
+      ]
+    }
+  ]
+}

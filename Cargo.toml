@@ -1,0 +1,39 @@
+[workspace]
+members = ["crates/asr-core", "crates/desktop", "crates/quantizer"]
+default-members = [".", "crates/desktop"]
+resolver = "3"
+
+[package]
+name = "transcribe-srt"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "CPU-first local speech transcription and live dictation desktop app"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/zxkr/transcribe-srt"
+homepage = "https://github.com/zxkr/transcribe-srt"
+publish = false
+default-run = "transcribe-srt"
+
+[dependencies]
+anyhow = "1.0"
+asr-core = { path = "crates/asr-core" }
+clap = { version = "4.6", features = ["derive"] }
+indicatif = "0.18"
+num_cpus = "1.17"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-native", "copy-dylibs", "api-31"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+# Respect `ViewportBuilder::has_shadow` on Windows so the text-only overlay
+# does not get winit's 1 px undecorated-shadow inset above the text.
+[patch.crates-io]
+egui-winit = { path = "vendor/egui-winit" }

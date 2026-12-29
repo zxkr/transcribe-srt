@@ -1,0 +1,35 @@
+[package]
+name = "quantizer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Pure-Rust model exporter to streaming ONNX and quantizer"
+license = "MIT"
+readme = "../../README.md"
+repository = "https://github.com/zxkr/transcribe-srt"
+homepage = "https://github.com/zxkr/transcribe-srt"
+publish = false
+
+[[bin]]
+name = "transcribe-srt-quantizer"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+asr-core = { path = "../asr-core" }
+half = "2"
+indicatif = "0.18"
+clap = { version = "4.6", features = ["derive"] }
+onnx-rs = "0.1.3"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "tls-native", "copy-dylibs", "api-31"] }
+safetensors = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3.23"
+
+[lints.rust]
+unsafe_code = "forbid"

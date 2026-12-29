@@ -1,0 +1,32 @@
+# Build output and packaging artifacts
+/target/
+/dist/
+*.exe
+*.msi
+*.zip
+*.tar.gz
+*.log
+
+# Local media: private recordings and generated subtitles. Never commit or package.
+/audio/
+*.srt
+
+# Downloaded/local models and any stray weights. Only the bundled Silero VAD and the
+# checked-in model list are allowed.
+/models/*
+!/models/list.json
+*.onnx
+*.onnx.data
+*.safetensors
+*.gguf
+*.pt
+*.ckpt
+*.bin
+*.model
+!crates/asr-core/resources/silero_vad.onnx
+
+# Local notes, environment, and editor state
+.env*
+.vscode/
+.DS_Store
+Thumbs.db
