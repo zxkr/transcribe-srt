@@ -17,8 +17,8 @@ use windows::Win32::System::Registry::{
 };
 use windows::Win32::System::Threading::GetCurrentProcessId;
 use windows::Win32::UI::WindowsAndMessaging::{
-    DispatchMessageW, FindWindowW, GetForegroundWindow, GetWindowThreadProcessId, MSG, PM_REMOVE,
-    PeekMessageW, TranslateMessage,
+    DispatchMessageW, FindWindowW, GetForegroundWindow, GetWindowThreadProcessId,
+    MB_ICONINFORMATION, MB_OK, MSG, MessageBoxW, PM_REMOVE, PeekMessageW, TranslateMessage,
 };
 use windows::core::{PCWSTR, PWSTR};
 
@@ -387,4 +387,20 @@ pub fn set_tray_promoted(key: &str, value: Option<u32>) -> bool {
         let _ = RegDeleteValueW(subkey.0, PCWSTR(temp_name.as_ptr()));
     }
     true
+}
+
+/// Show a simple informational message without adding a GUI dependency.
+#[allow(unsafe_code)]
+pub fn show_message(title: &str, text: &str) {
+    let title: Vec<u16> = title.encode_utf16().chain(std::iter::once(0)).collect();
+    let text: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
+    // SAFETY: both strings are NUL-terminated UTF-16 buffers that outlive the call.
+    unsafe {
+        let _ = MessageBoxW(
+            None,
+            PCWSTR(text.as_ptr()),
+            PCWSTR(title.as_ptr()),
+            MB_OK | MB_ICONINFORMATION,
+        );
+    }
 }

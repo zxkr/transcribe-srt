@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <title>transcribe-srt</title>
-  <desc>Dark navy caption tile with cyan border and a speech bubble containing a waveform cutout.</desc>
-  <!-- Canonical idle artwork; keep icon.rs and the generated PNG/ICO in sync. -->
-  <rect x="7.68" y="7.68" width="240.64" height="240.64" rx="53.76" fill="#2DE2FF"/>
-  <rect x="19.84" y="19.84" width="216.32" height="216.32" rx="43.52" fill="#0C1119"/>
-  <rect x="66.56" y="66.56" width="122.88" height="84.48" rx="28.16" fill="#2DE2FF"/>
-  <polygon points="81.92,138.24 84.48,192 125.44,148.48" fill="#2DE2FF"/>
-  <rect x="92.16" y="96" width="15.36" height="33.28" rx="7.68" fill="#0C1119"/>
-  <rect x="120.32" y="80.64" width="15.36" height="58.88" rx="7.68" fill="#0C1119"/>
-  <rect x="148.48" y="88.32" width="15.36" height="44.8" rx="7.68" fill="#0C1119"/>
+  <desc>Flat navy tile with a cyan speech bubble and dark waveform cutout.</desc>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#0C1119"/>
+  <rect x="53.76" y="62.72" width="148.48" height="110.08" rx="38.4" fill="#2DE2FF"/>
+  <polygon points="76.8,153.6 81.92,215.04 130.56,163.84" fill="#2DE2FF"/>
+  <rect x="83.84" y="87.68" width="24.32" height="47.36" rx="12.16" fill="#0C1119"/>
+  <rect x="115.84" y="72.32" width="24.32" height="78.08" rx="12.16" fill="#0C1119"/>
+  <rect x="147.84" y="81.28" width="24.32" height="62.72" rx="12.16" fill="#0C1119"/>
 </svg>

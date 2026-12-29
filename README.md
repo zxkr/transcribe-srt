@@ -30,7 +30,8 @@ your user profile and survive uninstall.
 
 ### First run and models
 
-1. Start `transcribe-desktop` from the Start menu (or from the installed folder).
+1. Start `transcribe-desktop` from the Start menu (or from the installed folder). Settings opens
+   automatically on the first run, or whenever the configured model is not available yet.
 2. Open **Settings → Model**.
 3. Click **Download** next to one of:
    - **GigaAM-v4 · RNN-T streaming (INT8)** — Russian and English, about 241 MiB.
@@ -50,6 +51,8 @@ local batch ONNX bundle passed with `-m/--model-dir` and does not download model
 
 ## Desktop usage
 
+- **Single instance:** only one copy runs per user. Launching the app again shows a message
+  pointing to the tray icon instead of starting a second instance.
 - **Hotkey:** `Ctrl+Space` by default; change it in Settings → Activation with **RECORD**. Toggle
   or push-to-talk.
 - **Audio:** microphone input (on by default) and Windows playback loopback (off by default) are

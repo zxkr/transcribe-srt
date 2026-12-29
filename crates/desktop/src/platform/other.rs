@@ -28,3 +28,7 @@ pub fn read_tray_promoted(_key: &str) -> Option<u32> {
 pub fn set_tray_promoted(_key: &str, _value: Option<u32>) -> bool {
     false
 }
+
+pub fn show_message(title: &str, text: &str) {
+    eprintln!("{title}: {text}");
+}

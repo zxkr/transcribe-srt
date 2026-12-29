@@ -12,6 +12,7 @@ mod models;
 mod overlay;
 mod platform;
 mod settings;
+mod single_instance;
 mod subtitle;
 mod tray;
 mod typer;
@@ -100,6 +101,24 @@ impl Write for LogSink {
 }
 
 fn main() {
+    let _instance = match single_instance::acquire() {
+        Ok(single_instance::Acquire::Acquired(instance)) => instance,
+        Ok(single_instance::Acquire::AlreadyRunning) => {
+            platform::show_message(
+                "transcribe-srt",
+                "transcribe-srt is already running. Open it from the tray icon.",
+            );
+            return;
+        }
+        Err(error) => {
+            platform::show_message(
+                "transcribe-srt",
+                &format!("Could not start transcribe-srt: {error:#}"),
+            );
+            return;
+        }
+    };
+
     #[cfg(debug_assertions)]
     {
         reset_log_file();
@@ -124,11 +143,12 @@ fn main() {
 }
 
 fn run() -> Result<()> {
+    let first_run = !config::config_path().is_file();
     let config = Config::load_default();
     let input_devices = audio::input_device_names();
     let output_devices = audio::output_device_names();
     let needs_model = !models::model_complete(&config.model_dir);
-    let start_open = needs_model || cfg!(not(windows));
+    let start_open = first_run || needs_model || cfg!(not(windows));
     let mut initial = UiState::new(config.clone(), input_devices, output_devices);
     initial.models = models::scan();
     initial.settings_open = start_open;
