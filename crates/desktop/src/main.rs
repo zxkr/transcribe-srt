@@ -143,12 +143,12 @@ fn main() {
 }
 
 fn run() -> Result<()> {
-    let first_run = !config::config_path().is_file();
     let config = Config::load_default();
     let input_devices = audio::input_device_names();
     let output_devices = audio::output_device_names();
-    let needs_model = !models::model_complete(&config.model_dir);
-    let start_open = first_run || needs_model || cfg!(not(windows));
+    // A manual launch always presents Settings. Hiding it keeps the app in the
+    // tray for the rest of the session.
+    let start_open = true;
     let mut initial = UiState::new(config.clone(), input_devices, output_devices);
     initial.models = models::scan();
     initial.settings_open = start_open;

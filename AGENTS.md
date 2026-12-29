@@ -84,9 +84,9 @@ workflows build all three binaries.
   Never write audio to disk; zeroize PCM. Output capture is off by default.
 - `inference.rs`: one `StreamingGigaAm` per active lane. Serve `Start`, `Chunk`, `AudioEnded`
   (flush), `Cancel`, `Shutdown`; updates and flushes carry the source.
-- `main.rs` / `single_instance.rs`: Settings opens on first run (no config file) or when the
-  configured model is incomplete. A per-user file lock prevents a second instance; a second launch
-  shows a message and exits.
+- `main.rs` / `single_instance.rs`: Settings opens on every launch (hiding it keeps the app in
+  the tray). A per-user file lock prevents a second instance; a second launch shows a message and
+  exits.
 - `controller.rs`: owns session state, config apply, hotkey handling, model loading, and one
   `Planner` per lane. A hotkey while loading queues `pending_start`; starting hides Settings. A
   downloaded model is auto-selected only when no model is ready; otherwise the card offers **Use**.

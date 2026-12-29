@@ -31,7 +31,7 @@ your user profile and survive uninstall.
 ### First run and models
 
 1. Start `transcribe-desktop` from the Start menu (or from the installed folder). Settings opens
-   automatically on the first run, or whenever the configured model is not available yet.
+   automatically on every launch; hiding it keeps the app running in the tray.
 2. Open **Settings → Model**.
 3. Click **Download** next to one of:
    - **GigaAM-v4 · RNN-T streaming (INT8)** — Russian and English, about 241 MiB.
