@@ -99,6 +99,8 @@ workflows build all three binaries.
   destroyed/recreated mid-session. Keep DWM chrome removal, the cloak flow, and the vendored
   `has_shadow(false)` patch. Settings starts transparent/undecorated/shadowless and restores chrome
   when revealed.
+- `crates/desktop/build.rs` embeds `assets/icon.ico` into `transcribe-desktop.exe` only (CLI and
+  quantizer keep the default executable icon).
 - `icon.rs` embeds and resizes the static `assets/icon.png` / `icon-active.png` exports. The SVG
   masters (`assets/icon.svg`, `assets/icon-active.svg`) are canonical; active state is red with an
   amber dot and uses Windows 11 `IsPromoted` through the narrow registry shim.
