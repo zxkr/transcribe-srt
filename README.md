@@ -21,7 +21,8 @@ Download a build from [Releases](https://github.com/zxkr/transcribe-srt/releases
 
 - Windows: per-user NSIS installer or portable zip (`transcribe-desktop.exe`,
   `transcribe-srt.exe`, `transcribe-srt-quantizer.exe`).
-- Linux (X11, best effort): tar archive with the same binaries, launcher, and desktop entry.
+- Linux (X11, best effort): tar archive with the same binaries, launcher, and desktop entry
+  (built on Ubuntu 24.04, so it needs glibc 2.39+; build from source on older distributions).
 - macOS is not supported.
 
 The Windows installer does not require administrator rights. Config and downloaded models stay in
