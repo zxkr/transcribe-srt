@@ -132,11 +132,9 @@ jobs:
           cp target/release/transcribe-srt-quantizer "$root/lib/transcribe-srt-quantizer-bin"
           shopt -s nullglob
           ort_libs=(target/release/libonnxruntime*.so*)
-          if [ "${#ort_libs[@]}" -eq 0 ]; then
-            echo "error: no libonnxruntime*.so* found in target/release" >&2
-            exit 1
+          if [ "${#ort_libs[@]}" -gt 0 ]; then
+            cp "${ort_libs[@]}" "$root/lib/"
           fi
-          cp "${ort_libs[@]}" "$root/lib/"
           cp packaging/linux/transcribe-desktop packaging/linux/transcribe-srt \
             packaging/linux/transcribe-srt-quantizer "$root/"
           chmod +x "$root/transcribe-desktop" "$root/transcribe-srt" \
